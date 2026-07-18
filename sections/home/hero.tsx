@@ -7,7 +7,7 @@ import { Section } from "@/components/ui/section";
 
 export function HeroSection() {
   return (
-    <Section className="grid min-h-[70vh] items-end gap-8 py-16 lg:grid-cols-[1.2fr_0.8fr] lg:py-24">
+    <Section className="grid items-center gap-8 py-16 lg:grid-cols-[1.15fr_0.85fr] lg:py-24">
       <Reveal>
         <div className="space-y-6">
           <p className="text-xs uppercase tracking-[0.25em] text-(--brand-gold)">Lex & Partners Attorneys</p>
@@ -28,27 +28,28 @@ export function HeroSection() {
         </div>
       </Reveal>
       <Reveal delay={0.1}>
-        <div className="overflow-hidden rounded-sm border border-(--border) bg-(--surface-elevated)">
+        <div className="overflow-hidden rounded-sm border border-(--border) bg-(--surface-elevated) shadow-sm">
           <div className="relative aspect-[4/5]">
             <Image
-              src="/images/editorial-hero.svg"
-              alt="Editorial legal brand composition"
+              src="https://images.unsplash.com/photo-1528747045269-390fe33c19f7?auto=format&fit=crop&w=1200&q=80"
+              alt="Professional legal consultation"
               fill
               className="object-cover"
               priority
-              unoptimized
+              sizes="(max-width: 1024px) 100vw, 40vw"
             />
           </div>
-          <div className="p-8">
-            <p className="text-xs uppercase tracking-[0.2em] text-(--text-muted)">Editorial Standard</p>
-            <h2 className="mt-3 font-heading text-3xl text-(--text-strong)">Clarity in complexity</h2>
-            <p className="mt-4 text-sm leading-relaxed text-(--text-muted)">
-              We provide decisive legal guidance to individuals, founders, and institutions navigating high-stakes legal environments.
-            </p>
-            <div className="mt-7 space-y-3 text-sm text-(--text-muted)">
-              <p>1. Confidential Consultation</p>
-              <p>2. Evidence-Led Strategy</p>
-              <p>3. Focused Legal Execution</p>
+          <div className="grid gap-4 p-6 sm:grid-cols-3 sm:p-8">
+            <div className="sm:col-span-2">
+              <p className="text-xs uppercase tracking-[0.2em] text-(--text-muted)">Editorial Standard</p>
+              <h2 className="mt-3 font-heading text-3xl text-(--text-strong)">Clarity in complexity</h2>
+              <p className="mt-4 text-sm leading-relaxed text-(--text-muted)">
+                We provide decisive legal guidance to individuals, founders, and institutions navigating high-stakes legal environments.
+              </p>
+            </div>
+            <div className="rounded-sm border border-(--border) bg-(--surface) p-4 text-sm text-(--text-muted)">
+              <p className="text-xs uppercase tracking-[0.18em] text-(--brand-gold)">Focus</p>
+              <p className="mt-2">Strategic consultation, evidence-led advice, and discreet execution.</p>
             </div>
           </div>
         </div>

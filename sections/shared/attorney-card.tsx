@@ -13,7 +13,7 @@ type AttorneyCardProps = {
 
 export function AttorneyCard({ attorney }: AttorneyCardProps) {
   return (
-    <Card className="group hover:-translate-y-0.5 hover:border-(--brand-gold)">
+    <Card className="group flex h-full flex-col hover:-translate-y-0.5 hover:border-(--brand-gold)">
       <div className="relative mb-5 aspect-[4/5] overflow-hidden rounded-sm border border-(--border) bg-(--surface)">
         <Image
           src={attorney.photo}
@@ -34,18 +34,17 @@ export function AttorneyCard({ attorney }: AttorneyCardProps) {
           {attorney.rating.toFixed(1)}
         </div>
       </div>
-      <CardDescription className="mt-3">{attorney.biography}</CardDescription>
+      <CardDescription className="mt-3 flex-1">{attorney.biography}</CardDescription>
       <div className="mt-4 flex flex-wrap gap-2">
         {attorney.practiceAreas.slice(0, 2).map((area) => (
           <Badge key={area}>{area}</Badge>
         ))}
       </div>
-      <Link
-        href={`/attorneys/${attorney.slug}`}
-        className="mt-5 inline-flex text-sm font-medium text-(--brand-navy)"
-      >
-        View profile
-      </Link>
+      <div className="mt-5">
+        <Link href={`/attorneys/${attorney.slug}`} className="inline-flex text-sm font-medium text-(--brand-navy)">
+          View profile
+        </Link>
+      </div>
     </Card>
   );
 }

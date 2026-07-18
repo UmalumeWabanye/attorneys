@@ -1,3 +1,5 @@
+import Image from "next/image";
+
 import { faqs } from "@/data/faqs";
 import { offices } from "@/data/offices";
 import { pageMetadata } from "@/lib/metadata";
@@ -47,8 +49,14 @@ export default function ContactPage() {
 
           <div className="rounded-sm border border-(--border) bg-(--surface-elevated) p-5">
             <h3 className="font-heading text-xl text-(--text-strong)">Map Placeholder</h3>
-            <div className="mt-3 flex h-36 items-center justify-center rounded-sm border border-dashed border-(--border) bg-(--surface) text-xs text-(--text-muted)">
-              Google Maps embed placeholder
+            <div className="mt-3 overflow-hidden rounded-sm border border-dashed border-(--border) bg-(--surface)">
+              <Image
+                src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1200&q=80"
+                alt="Map and city navigation visual"
+                width={1200}
+                height={720}
+                className="h-36 w-full object-cover"
+              />
             </div>
           </div>
         </aside>

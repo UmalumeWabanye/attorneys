@@ -63,7 +63,7 @@ export default async function PracticeAreaDetailPage({ params }: PageProps) {
             ))}
           </ul>
         </div>
-        <div className="space-y-3 rounded-sm border border-(--border) bg-(--surface-elevated) p-5">
+        <div className="space-y-3 rounded-sm border border-(--border) bg-(--surface-elevated) p-5 lg:self-start">
           <p className="text-xs uppercase tracking-[0.18em] text-(--text-muted)">Need urgent assistance?</p>
           <p className="text-sm text-(--text-muted)">Our team can prioritize urgent legal matters and provide immediate triage guidance.</p>
           <Button asChild>

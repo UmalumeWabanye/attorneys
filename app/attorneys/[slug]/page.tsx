@@ -47,7 +47,7 @@ export default async function AttorneyDetailPage({ params }: PageProps) {
             { label: attorney.name },
           ]}
         />
-        <div className="grid gap-6 rounded-sm border border-(--border) bg-(--surface-elevated) p-6 lg:grid-cols-[0.8fr_1.2fr]">
+        <div className="grid gap-6 rounded-sm border border-(--border) bg-(--surface-elevated) p-6 lg:grid-cols-[0.9fr_1.1fr] lg:items-center">
           <div className="relative aspect-[4/5] overflow-hidden rounded-sm border border-(--border) bg-(--surface)">
             <Image
               src={attorney.photo}
@@ -58,7 +58,7 @@ export default async function AttorneyDetailPage({ params }: PageProps) {
               unoptimized
             />
           </div>
-          <div className="space-y-3">
+          <div className="space-y-4">
             <p className="text-xs uppercase tracking-[0.2em] text-(--text-muted)">{attorney.title}</p>
             <h1 className="font-heading text-4xl text-(--text-strong)">{attorney.name}</h1>
             <p className="text-sm leading-relaxed text-(--text-muted)">{attorney.biography}</p>

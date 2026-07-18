@@ -34,7 +34,7 @@ export const attorneys: Attorney[] = attorneysSeed.map(([slug, name, title], ind
     id: `attorney-${index + 1}`,
     slug,
     name,
-    photo: `/images/attorney-${(index % 5) + 1}.svg`,
+    photo: `https://images.unsplash.com/photo-1507679799987-c73779587ccf?auto=format&fit=crop&w=900&q=80&facepad=2&face=1`,
     title,
     practiceAreas: group,
     education: [
