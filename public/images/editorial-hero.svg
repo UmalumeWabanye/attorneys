@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" role="img" aria-labelledby="title desc">
+  <title id="title">Lex & Partners editorial hero</title>
+  <desc id="desc">Minimal luxury legal brand composition in navy and gold.</desc>
+  <defs>
+    <linearGradient id="heroBg" x1="0" x2="1" y1="0" y2="1">
+      <stop offset="0%" stop-color="#0f172a" />
+      <stop offset="100%" stop-color="#1e293b" />
+    </linearGradient>
+  </defs>
+  <rect width="1600" height="900" fill="url(#heroBg)" />
+  <circle cx="1220" cy="240" r="180" fill="#c9a227" opacity="0.18" />
+  <circle cx="1260" cy="280" r="320" fill="#ffffff" opacity="0.05" />
+  <rect x="170" y="180" width="470" height="520" rx="24" fill="#ffffff" opacity="0.06" />
+  <rect x="220" y="230" width="370" height="28" rx="14" fill="#c9a227" opacity="0.78" />
+  <rect x="220" y="290" width="260" height="18" rx="9" fill="#ffffff" opacity="0.35" />
+  <rect x="220" y="330" width="310" height="18" rx="9" fill="#ffffff" opacity="0.22" />
+  <rect x="220" y="380" width="340" height="18" rx="9" fill="#ffffff" opacity="0.18" />
+  <rect x="220" y="430" width="290" height="18" rx="9" fill="#ffffff" opacity="0.18" />
+  <path d="M930 650c35-140 120-210 210-210s175 70 210 210" fill="#ffffff" opacity="0.08" />
+  <path d="M1000 600c22-82 72-126 140-126s118 44 140 126" fill="#c9a227" opacity="0.16" />
+  <rect x="930" y="700" width="420" height="20" rx="10" fill="#c9a227" opacity="0.5" />
+</svg>

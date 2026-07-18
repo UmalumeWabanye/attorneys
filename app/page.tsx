@@ -1,65 +1,137 @@
-import Image from "next/image";
+import Link from "next/link";
 
-export default function Home() {
+import { attorneys } from "@/data/attorneys";
+import { articles } from "@/data/articles";
+import { caseStudies } from "@/data/cases";
+import { practiceAreas } from "@/data/practice-areas";
+import { pageMetadata } from "@/lib/metadata";
+
+import { ConsultationForm } from "@/components/forms/consultation-form";
+import { Button } from "@/components/ui/button";
+import { Reveal } from "@/components/ui/reveal";
+import { Section } from "@/components/ui/section";
+import { SectionHeading } from "@/components/ui/section-heading";
+import { HeroSection } from "@/sections/home/hero";
+import { ArticleCard } from "@/sections/shared/article-card";
+import { AttorneyCard } from "@/sections/shared/attorney-card";
+import { CaseCard } from "@/sections/shared/case-card";
+import { Newsletter } from "@/sections/shared/newsletter";
+import { PracticeCard } from "@/sections/shared/practice-card";
+import { ProcessSteps } from "@/sections/shared/process-steps";
+import { StatisticsGrid } from "@/sections/shared/statistics-grid";
+import { TestimonialCarousel } from "@/sections/shared/testimonial-carousel";
+
+export const metadata = pageMetadata(
+  "Premium Law Firm",
+  "Lex & Partners Attorneys offers premium legal services with editorial-grade UX and trusted legal expertise.",
+  "/",
+);
+
+export default function HomePage() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
+    <div className="pb-20">
+      <HeroSection />
+
+      <Section className="space-y-6 py-16">
+        <SectionHeading
+          eyebrow="Practice Areas"
+          title="Comprehensive legal services across private and commercial law"
+          description="From corporate structuring to dispute resolution, our teams deliver strategic representation tailored to your legal goals."
         />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
+        <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+          {practiceAreas.slice(0, 6).map((area, index) => (
+            <Reveal key={area.id} delay={index * 0.06}>
+              <PracticeCard area={area} />
+            </Reveal>
+          ))}
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+      </Section>
+
+      <Section className="space-y-6 py-16">
+        <SectionHeading
+          eyebrow="Firm Statistics"
+          title="Measured excellence with a proven record"
+        />
+        <StatisticsGrid />
+      </Section>
+
+      <Section className="space-y-6 py-16">
+        <SectionHeading
+          eyebrow="Attorney Spotlight"
+          title="Experienced legal professionals, one cohesive standard"
+        />
+        <div className="grid gap-4 lg:grid-cols-3">
+          {attorneys.slice(0, 3).map((attorney, index) => (
+            <Reveal key={attorney.id} delay={index * 0.08}>
+              <AttorneyCard attorney={attorney} />
+            </Reveal>
+          ))}
         </div>
-      </main>
+      </Section>
+
+      <Section className="space-y-6 py-16">
+        <SectionHeading
+          eyebrow="Case Results"
+          title="Recent success stories and strategic legal outcomes"
+        />
+        <div className="grid gap-4 lg:grid-cols-3">
+          {caseStudies.slice(0, 6).map((item) => (
+            <CaseCard key={item.id} caseStudy={item} />
+          ))}
+        </div>
+      </Section>
+
+      <Section className="space-y-6 py-16">
+        <SectionHeading eyebrow="Client Testimonials" title="Why clients trust Lex & Partners" />
+        <TestimonialCarousel />
+      </Section>
+
+      <Section className="space-y-6 py-16">
+        <SectionHeading
+          eyebrow="Our Process"
+          title="A transparent, disciplined engagement model"
+        />
+        <ProcessSteps />
+      </Section>
+
+      <Section className="space-y-6 py-16">
+        <SectionHeading
+          eyebrow="Latest Articles"
+          title="Legal insights for informed decision-making"
+        />
+        <div className="grid gap-4 lg:grid-cols-3">
+          {articles.slice(0, 3).map((article) => (
+            <ArticleCard key={article.id} article={article} />
+          ))}
+        </div>
+      </Section>
+
+      <Section className="py-16">
+        <div className="grid gap-8 rounded-sm border border-(--border) bg-(--surface-elevated) p-6 lg:grid-cols-[1.1fr_0.9fr] lg:p-10">
+          <div className="space-y-4">
+            <p className="text-xs uppercase tracking-[0.2em] text-(--text-muted)">Consultation CTA</p>
+            <h2 className="font-heading text-3xl text-(--text-strong) sm:text-4xl">
+              Start with a strategic consultation.
+            </h2>
+            <p className="text-sm leading-relaxed text-(--text-muted)">
+              Share your legal concern and our team will respond with a structured consultation plan.
+            </p>
+            <Button asChild variant="gold">
+              <Link href="/contact">Go to Contact Page</Link>
+            </Button>
+          </div>
+          <ConsultationForm compact />
+        </div>
+      </Section>
+
+      <Section className="space-y-5 py-16">
+        <SectionHeading
+          eyebrow="Newsletter"
+          title="Receive practical legal updates"
+          description="Monthly insights on compliance, transactions, disputes, and risk strategy."
+        />
+        <Newsletter />
+      </Section>
     </div>
   );
 }

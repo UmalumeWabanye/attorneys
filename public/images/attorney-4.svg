@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" role="img" aria-labelledby="title desc">
+  <title id="title">Editorial attorney portrait four</title>
+  <desc id="desc">Abstract premium portrait-style illustration with deep navy and gold accents.</desc>
+  <defs>
+    <linearGradient id="bg4" x1="0" x2="1" y1="0" y2="1">
+      <stop offset="0%" stop-color="#0b1220" />
+      <stop offset="100%" stop-color="#1e293b" />
+    </linearGradient>
+  </defs>
+  <rect width="800" height="1000" fill="url(#bg4)" />
+  <circle cx="400" cy="310" r="175" fill="#ffffff" opacity="0.06" />
+  <circle cx="400" cy="302" r="100" fill="#c9a227" opacity="0.24" />
+  <path d="M240 715c35-92 96-140 160-140s125 48 160 140" fill="#ffffff" opacity="0.08" />
+  <path d="M295 676c22-58 63-88 105-88s83 30 105 88" fill="#c9a227" opacity="0.18" />
+  <rect x="155" y="822" width="490" height="26" rx="13" fill="#ffffff" opacity="0.08" />
+  <path d="M280 528c26 66 60 100 120 100s94-34 120-100" fill="none" stroke="#f8fafc" stroke-width="18" stroke-linecap="round" opacity="0.38" />
+</svg>
