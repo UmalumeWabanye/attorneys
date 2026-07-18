@@ -31,7 +31,7 @@ export function HeroSection() {
         <div className="overflow-hidden rounded-sm border border-(--border) bg-(--surface-elevated) shadow-sm">
           <div className="relative aspect-[4/5]">
             <Image
-              src="https://images.unsplash.com/photo-1528747045269-390fe33c19f7?auto=format&fit=crop&w=1200&q=80"
+              src="/images/unsplash/hero.jpg"
               alt="Professional legal consultation"
               fill
               className="object-cover"

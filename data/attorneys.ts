@@ -29,12 +29,19 @@ const practiceMatrix = [
 export const attorneys: Attorney[] = attorneysSeed.map(([slug, name, title], index) => {
   const group = practiceMatrix[index % practiceMatrix.length];
   const yearsExperience = 8 + index;
+  const attorneyPhotos = [
+    "/images/unsplash/attorney-1.jpg",
+    "/images/unsplash/attorney-2.jpg",
+    "/images/unsplash/attorney-3.jpg",
+    "/images/unsplash/attorney-4.jpg",
+    "/images/unsplash/attorney-1.jpg",
+  ];
 
   return {
     id: `attorney-${index + 1}`,
     slug,
     name,
-    photo: `https://images.unsplash.com/photo-1507679799987-c73779587ccf?auto=format&fit=crop&w=900&q=80&facepad=2&face=1`,
+    photo: attorneyPhotos[index % attorneyPhotos.length],
     title,
     practiceAreas: group,
     education: [

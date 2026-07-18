@@ -51,7 +51,7 @@ export default function ContactPage() {
             <h3 className="font-heading text-xl text-(--text-strong)">Map Placeholder</h3>
             <div className="mt-3 overflow-hidden rounded-sm border border-dashed border-(--border) bg-(--surface)">
               <Image
-                src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1200&q=80"
+                src="/images/unsplash/contact-map.jpg"
                 alt="Map and city navigation visual"
                 width={1200}
                 height={720}
