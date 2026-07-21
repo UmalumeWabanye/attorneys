@@ -21,19 +21,6 @@
   --font-mono: var(--font-geist-mono);
 }
 
-.dark {
-  --background: #0b1220;
-  --surface: #131d2d;
-  --surface-elevated: #0f172a;
-  --foreground: #cbd5e1;
-  --text-strong: #f8fafc;
-  --text-muted: #cbd5e1;
-  --brand-navy: #f8fafc;
-  --brand-charcoal: #1f2937;
-  --brand-gold: #d1af3d;
-  --border: #223047;
-}
-
 * {
   border-color: var(--border);
 }

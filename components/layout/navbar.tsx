@@ -9,7 +9,6 @@ import { useScroll } from "@/hooks/use-scroll";
 import { Button } from "../ui/button";
 import { MegaMenu } from "./mega-menu";
 import { MobileNavigation } from "./mobile-navigation";
-import { ThemeToggle } from "./theme-toggle";
 
 export function Navbar() {
   const scrolled = useScroll(10);
@@ -55,13 +54,11 @@ export function Navbar() {
           })}
         </nav>
         <div className="hidden items-center gap-3 lg:flex">
-          <ThemeToggle />
           <Button asChild>
             <Link href="/contact">Free Consultation</Link>
           </Button>
         </div>
-        <div className="flex items-center gap-3 lg:hidden">
-          <ThemeToggle />
+        <div className="flex items-center lg:hidden">
           <MobileNavigation />
         </div>
       </div>
