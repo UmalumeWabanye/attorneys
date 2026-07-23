@@ -26,23 +26,23 @@ const practiceMatrix = [
   ["Immigration Law", "Tax Law", "Intellectual Property"],
 ];
 
-const attorneyPhotos = [
-  "/images/unsplash/attorney-01.jpg",
-  "/images/unsplash/attorney-02.jpg",
-  "/images/unsplash/attorney-03.jpg",
-  "/images/unsplash/attorney-04.jpg",
-  "/images/unsplash/attorney-05.jpg",
-  "/images/unsplash/attorney-06.jpg",
-  "/images/unsplash/attorney-07.jpg",
-  "/images/unsplash/attorney-08.jpg",
-  "/images/unsplash/attorney-09.jpg",
-  "/images/unsplash/attorney-10.jpg",
-  "/images/unsplash/attorney-11.jpg",
-  "/images/unsplash/attorney-12.jpg",
-  "/images/unsplash/attorney-13.jpg",
-  "/images/unsplash/attorney-14.jpg",
-  "/images/unsplash/attorney-15.jpg",
-] as const;
+const attorneyPhotos: Record<(typeof attorneysSeed)[number][0], string> = {
+  "amelia-hart": "/images/attorneys/amelia-hart.jpg",
+  "daniel-okafor": "/images/attorneys/daniel-okafor.jpg",
+  "isabella-khan": "/images/attorneys/isabella-khan.jpg",
+  "liam-mbeki": "/images/attorneys/liam-mbeki.jpg",
+  "sophia-voss": "/images/attorneys/sophia-voss.jpg",
+  "ethan-ferreira": "/images/attorneys/ethan-ferreira.jpg",
+  "nora-almeida": "/images/attorneys/nora-almeida.jpg",
+  "jacob-ndlovu": "/images/attorneys/jacob-ndlovu.jpg",
+  "olivia-bennett": "/images/attorneys/olivia-bennett.jpg",
+  "aaron-rasheed": "/images/attorneys/aaron-rasheed.jpg",
+  "maya-sinclair": "/images/attorneys/maya-sinclair.jpg",
+  "lucas-van-zyl": "/images/attorneys/lucas-van-zyl.jpg",
+  "zoe-ramirez": "/images/attorneys/zoe-ramirez.jpg",
+  "noah-dlamini": "/images/attorneys/noah-dlamini.jpg",
+  "elena-petrova": "/images/attorneys/elena-petrova.jpg",
+};
 
 export const attorneys: Attorney[] = attorneysSeed.map(([slug, name, title], index) => {
   const group = practiceMatrix[index % practiceMatrix.length];
@@ -52,7 +52,7 @@ export const attorneys: Attorney[] = attorneysSeed.map(([slug, name, title], ind
     id: `attorney-${index + 1}`,
     slug,
     name,
-    photo: attorneyPhotos[index],
+    photo: attorneyPhotos[slug],
     title,
     practiceAreas: group,
     education: [
