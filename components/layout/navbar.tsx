@@ -17,7 +17,7 @@ import { MobileNavigation } from "./mobile-navigation";
 export function Navbar() {
   const scrolled = useScroll(10);
   const pathname = usePathname();
-  const [logoSrc, setLogoSrc] = useState(firm.logoUrl);
+  const [logoSrc, setLogoSrc] = useState<string>(firm.logoUrl);
 
   return (
     <header
