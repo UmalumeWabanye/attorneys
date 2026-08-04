@@ -8,7 +8,7 @@ import { practiceAreas } from "@/data/practice-areas";
 export function Footer() {
   return (
     <footer className="border-t border-(--border) bg-(--surface-elevated)">
-      <div className="mx-auto grid w-full max-w-300 gap-10 px-4 py-14 sm:px-6 lg:grid-cols-5 lg:px-8">
+      <div className="mx-auto grid w-full max-w-300 gap-10 px-4 py-14 sm:px-6 lg:grid-cols-4 lg:px-8">
         <div className="space-y-3 lg:col-span-2">
           <h3 className="font-heading text-2xl text-(--text-strong)">{firm.name}</h3>
           <p className="max-w-lg text-sm leading-relaxed text-(--text-muted)">
@@ -57,25 +57,32 @@ export function Footer() {
           </ul>
         </div>
         <div>
-          <h4 className="mb-3 text-xs uppercase tracking-[0.2em] text-(--text-muted)">Main Office</h4>
-          <p className="text-sm text-(--text-strong)">{offices[0].address}</p>
-          <p className="mt-2 text-sm text-(--text-muted)">
-            <a href={`tel:${offices[0].phone.replace(/\s+/g, "")}`} className="hover:text-(--text-strong)">
-              {offices[0].phone}
-            </a>
-          </p>
-          {offices[0].afterHoursPhone ? (
-            <p className="text-sm text-(--text-muted)">
-              <a href={`tel:${offices[0].afterHoursPhone.replace(/\s+/g, "")}`} className="hover:text-(--text-strong)">
-                {offices[0].afterHoursPhone}
-              </a>
-            </p>
-          ) : null}
-          <p className="text-sm text-(--text-muted)">
-            <a href={`mailto:${offices[0].email}`} className="hover:text-(--text-strong)">
-              {offices[0].email}
-            </a>
-          </p>
+          <h4 className="mb-3 text-xs uppercase tracking-[0.2em] text-(--text-muted)">Branches</h4>
+          <div className="space-y-4">
+            {offices.map((office) => (
+              <article key={office.id} className="border-t border-(--border) pt-3 first:border-0 first:pt-0">
+                <p className="text-sm font-medium text-(--text-strong)">{office.city}</p>
+                <p className="text-xs text-(--text-muted)">{office.address}</p>
+                <p className="mt-1 text-xs text-(--text-muted)">
+                  <a href={`tel:${office.phone.replace(/\s+/g, "")}`} className="hover:text-(--text-strong)">
+                    {office.phone}
+                  </a>
+                </p>
+                {office.afterHoursPhone ? (
+                  <p className="text-xs text-(--text-muted)">
+                    <a href={`tel:${office.afterHoursPhone.replace(/\s+/g, "")}`} className="hover:text-(--text-strong)">
+                      {office.afterHoursPhone}
+                    </a>
+                  </p>
+                ) : null}
+                <p className="text-xs text-(--text-muted)">
+                  <a href={`mailto:${office.email}`} className="hover:text-(--text-strong)">
+                    {office.email}
+                  </a>
+                </p>
+              </article>
+            ))}
+          </div>
           <div className="mt-3 flex flex-wrap gap-3 text-sm">
             <a href={firm.social.facebook} target="_blank" rel="noreferrer" className="text-(--text-muted) hover:text-(--text-strong)">
               Facebook
