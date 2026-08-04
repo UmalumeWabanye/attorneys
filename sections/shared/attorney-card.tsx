@@ -1,6 +1,5 @@
 import Image from "next/image";
 import Link from "next/link";
-import { Star } from "lucide-react";
 
 import { Attorney } from "@/types";
 
@@ -21,7 +20,6 @@ export function AttorneyCard({ attorney }: AttorneyCardProps) {
           fill
           className="object-cover transition-transform duration-500 group-hover:scale-105"
           sizes="(max-width: 1024px) 100vw, 33vw"
-          unoptimized
         />
       </div>
       <div className="flex items-start justify-between gap-3">
@@ -29,10 +27,11 @@ export function AttorneyCard({ attorney }: AttorneyCardProps) {
           <CardTitle>{attorney.name}</CardTitle>
           <p className="mt-1 text-sm text-(--text-muted)">{attorney.title}</p>
         </div>
-        <div className="inline-flex items-center gap-1 rounded-sm border border-(--border) px-2 py-1 text-xs text-(--text-muted)">
-          <Star className="h-3.5 w-3.5 fill-(--brand-gold) text-(--brand-gold)" />
-          {attorney.rating.toFixed(1)}
-        </div>
+        {attorney.yearsExperience && attorney.yearsExperience > 0 ? (
+          <div className="inline-flex items-center gap-1 rounded-sm border border-(--border) px-2 py-1 text-xs text-(--text-muted)">
+            {attorney.yearsExperience}+ yrs
+          </div>
+        ) : null}
       </div>
       <CardDescription className="mt-3 flex-1">{attorney.biography}</CardDescription>
       <div className="mt-4 flex flex-wrap gap-2">

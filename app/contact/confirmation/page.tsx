@@ -1,5 +1,6 @@
 import Link from "next/link";
 
+import { firm } from "@/data/firm";
 import { pageMetadata } from "@/lib/metadata";
 
 import { Button } from "@/components/ui/button";
@@ -7,7 +8,7 @@ import { Section } from "@/components/ui/section";
 
 export const metadata = pageMetadata(
   "Consultation Request Received",
-  "Your consultation request has been received by Lex & Partners.",
+  `Your consultation request has been received by ${firm.name}.`,
   "/contact/confirmation",
 );
 

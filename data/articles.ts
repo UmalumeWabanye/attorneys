@@ -1,45 +1,35 @@
 import { Article } from "@/types";
 
 const articleSeed = [
-  ["board-governance-in-volatile-markets", "Board Governance in Volatile Markets", "Corporate"],
-  ["navigating-high-conflict-family-mediation", "Navigating High-Conflict Family Mediation", "Family Law"],
-  ["property-due-diligence-for-portfolio-investors", "Property Due Diligence for Portfolio Investors", "Property"],
-  ["employment-contract-clauses-that-prevent-disputes", "Employment Contract Clauses That Prevent Disputes", "Employment"],
-  ["commercial-litigation-early-risk-assessment", "Commercial Litigation and Early Risk Assessment", "Litigation"],
-  ["what-to-expect-after-an-arrest", "What to Expect After an Arrest", "Criminal Defense"],
-  ["maximizing-personal-injury-claims", "Maximizing Personal Injury Claims", "Personal Injury"],
-  ["estate-planning-for-blended-families", "Estate Planning for Blended Families", "Estate Planning"],
-  ["immigration-compliance-for-scaling-startups", "Immigration Compliance for Scaling Startups", "Immigration"],
-  ["managing-tax-risk-during-expansion", "Managing Tax Risk During Expansion", "Tax"],
-  ["negotiating-better-commercial-terms", "Negotiating Better Commercial Terms", "Commercial"],
-  ["contract-remedies-every-founder-should-know", "Contract Remedies Every Founder Should Know", "Contract Law"],
-  ["ip-risk-in-ai-contracts", "IP Risk in AI Contracts", "Intellectual Property"],
-  ["labour-relations-during-restructuring", "Labour Relations During Restructuring", "Labour Law"],
-  ["consumer-protection-compliance-playbook", "Consumer Protection Compliance Playbook", "Consumer Protection"],
-  ["cross-border-m-and-a-legal-checklist", "Cross-Border M&A Legal Checklist", "Corporate"],
-  ["family-trusts-and-asset-protection", "Family Trusts and Asset Protection", "Family Law"],
-  ["commercial-leasing-risk-mitigation", "Commercial Leasing Risk Mitigation", "Property"],
-  ["workplace-investigations-best-practices", "Workplace Investigations Best Practices", "Employment"],
-  ["arbitration-vs-litigation-for-companies", "Arbitration vs Litigation for Companies", "Litigation"],
-  ["defending-regulatory-criminal-allegations", "Defending Regulatory Criminal Allegations", "Criminal Defense"],
-  ["settlement-structures-in-injury-cases", "Settlement Structures in Injury Cases", "Personal Injury"],
-  ["succession-planning-for-business-owners", "Succession Planning for Business Owners", "Estate Planning"],
-  ["hiring-global-talent-legally", "Hiring Global Talent Legally", "Immigration"],
-  ["tax-controversy-readiness-guide", "Tax Controversy Readiness Guide", "Tax"],
+  ["what-is-a-deceased-estate", "What Is a Deceased Estate?", "General News", "2026-03-03"],
+  ["understanding-evictions", "Understanding Evictions", "General News", "2025-07-23"],
+  ["unfair-dismissals", "Unfair Dismissals", "Labour Law", "2025-05-29"],
+  [
+    "rights-and-obligations-when-stopped-by-a-traffic-officer",
+    "Rights and Obligations when Stopped by a Traffic Officer",
+    "Criminal Law",
+    "2023-08-08",
+  ],
+  ["civil-litigation-overview", "Civil Litigation: What Clients Should Know", "Civil Litigation", "2025-02-01"],
+  ["commercial-law-overview", "Commercial Law for Modern Businesses", "Commercial Law", "2025-02-08"],
+  ["conveyancing-basics", "Conveyancing: Property Transfer Basics", "Conveyancing", "2025-02-15"],
+  ["criminal-law-process", "Criminal Law Process in South Africa", "Criminal Law", "2025-02-22"],
+  ["labour-law-rights", "Labour Law Rights and Obligations", "Labour Law", "2025-03-01"],
+  ["contracts-and-litigation", "When Contract Matters Become Litigation", "Contracts", "2025-03-15"],
 ] as const;
 
-export const articles: Article[] = articleSeed.map(([slug, title, category], index) => ({
+export const articles: Article[] = articleSeed.map(([slug, title, category, publishedAt], index) => ({
   id: `article-${index + 1}`,
   slug,
   title,
-  excerpt: `A practical legal perspective on ${title.toLowerCase()}, designed to help decision-makers reduce risk and act with confidence.`,
+  excerpt: `A practical legal perspective on ${title.toLowerCase()} for clients seeking clear guidance and legally sound decisions.`,
   content:
-    "Legal strategy is most effective when clarity, timing, and execution are aligned. In this insight, we outline practical considerations, common pitfalls, and a framework for making informed legal decisions in complex environments.",
+    "Legal outcomes improve when planning, evidence, and timing are aligned. This insight provides practical context to help clients prepare for legal processes and make informed decisions.",
   category,
-  author: index % 2 === 0 ? "Amelia Hart" : "Daniel Okafor",
-  publishedAt: new Date(2024, (index % 12), 2 + (index % 27)).toISOString(),
+  author: index % 2 === 0 ? "Alexander Opperman" : "WA Opperman Attorneys Team",
+  publishedAt: new Date(`${publishedAt}T00:00:00Z`).toISOString(),
   readTime: `${4 + (index % 7)} min read`,
-  featured: index < 5,
+  featured: index < 4,
 }));
 
 export const articleMap = new Map(articles.map((article) => [article.slug, article]));

@@ -1,4 +1,5 @@
 import type { MetadataRoute } from "next";
+import { firm } from "@/data/firm";
 
 export default function robots(): MetadataRoute.Robots {
   return {
@@ -6,6 +7,6 @@ export default function robots(): MetadataRoute.Robots {
       userAgent: "*",
       allow: "/",
     },
-    sitemap: "https://lex-partners-attorneys.vercel.app/sitemap.xml",
+    sitemap: `${firm.siteUrl}/sitemap.xml`,
   };
 }

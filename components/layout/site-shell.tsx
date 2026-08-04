@@ -8,7 +8,7 @@ type SiteShellProps = {
 
 export function SiteShell({ children }: SiteShellProps) {
   return (
-    <div className="min-h-screen bg-(--background) text-(--text-strong)">
+    <div className="min-h-screen bg-background text-(--text-strong)">
       <Navbar />
       <main>{children}</main>
       <Footer />

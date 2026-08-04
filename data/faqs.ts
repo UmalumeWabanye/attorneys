@@ -11,7 +11,7 @@ export const faqs: FaqItem[] = [
     id: "faq-2",
     question: "Do you offer fixed-fee legal services?",
     answer:
-      "Yes, selected matters are available on fixed-fee packages after scope and complexity assessment.",
+      "Selected matters may be offered on fixed-fee arrangements after scope and complexity assessment.",
   },
   {
     id: "faq-3",
@@ -23,7 +23,7 @@ export const faqs: FaqItem[] = [
     id: "faq-4",
     question: "How quickly can I get legal support for urgent matters?",
     answer:
-      "Urgent requests are prioritized. Depending on the matter, same-day triage and immediate strategic advice may be provided.",
+      "Urgent requests are prioritised. Response times depend on matter complexity and available documentation.",
   },
   {
     id: "faq-5",
@@ -53,12 +53,12 @@ export const faqs: FaqItem[] = [
     id: "faq-9",
     question: "Do you provide virtual consultations?",
     answer:
-      "Yes, we offer secure virtual consultations for clients across locations and time zones.",
+      "Virtual consultations can be arranged where appropriate for the matter and client location.",
   },
   {
     id: "faq-10",
     question: "How are legal fees communicated?",
     answer:
-      "We provide transparent fee proposals before engagement, including billing model, scope assumptions, and reporting cadence.",
+      "Fee structures are discussed before engagement, including scope assumptions and billing approach.",
   },
 ];

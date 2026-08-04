@@ -1,4 +1,5 @@
 import { attorneys } from "@/data/attorneys";
+import { firm } from "@/data/firm";
 import { pageMetadata } from "@/lib/metadata";
 
 import { Section } from "@/components/ui/section";
@@ -7,7 +8,7 @@ import { AttorneyCard } from "@/sections/shared/attorney-card";
 
 export const metadata = pageMetadata(
   "Attorneys",
-  "Meet the attorneys of Lex & Partners across corporate, litigation, family, and regulatory law.",
+  `Meet the legal team of ${firm.name}.`,
   "/attorneys",
 );
 
@@ -18,7 +19,7 @@ export default function AttorneysPage() {
         <p className="text-xs uppercase tracking-[0.2em] text-(--text-muted)">Attorney Directory</p>
         <h1 className="font-heading text-4xl text-(--text-strong) sm:text-5xl">Meet our legal team</h1>
         <p className="max-w-3xl text-base text-(--text-muted)">
-          Our attorneys combine specialist expertise, courtroom experience, and commercial insight to deliver strategic legal outcomes.
+          Our team provides practical legal support across civil, commercial, property, labour, and litigation matters.
         </p>
       </Section>
 

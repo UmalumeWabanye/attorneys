@@ -2,15 +2,15 @@
 
 :root {
   --background: #ffffff;
-  --surface: #f8fafc;
+  --surface: #f7f4ef;
   --surface-elevated: #ffffff;
-  --foreground: #334155;
-  --text-strong: #0f172a;
-  --text-muted: #475569;
-  --brand-navy: #0f172a;
-  --brand-charcoal: #1e293b;
-  --brand-gold: #c9a227;
-  --border: #dbe1ea;
+  --foreground: #2a2a2a;
+  --text-strong: #1f1f1f;
+  --text-muted: #5a5a5a;
+  --brand-navy: #1f1f1f;
+  --brand-charcoal: #383838;
+  --brand-gold: #af9b70;
+  --border: #e6dfd2;
 }
 
 @theme inline {

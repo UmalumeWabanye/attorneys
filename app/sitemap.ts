@@ -2,9 +2,10 @@ import type { MetadataRoute } from "next";
 
 import { attorneys } from "@/data/attorneys";
 import { articles } from "@/data/articles";
+import { firm } from "@/data/firm";
 import { practiceAreas } from "@/data/practice-areas";
 
-const BASE_URL = "https://lex-partners-attorneys.vercel.app";
+const BASE_URL = firm.siteUrl;
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const staticRoutes = [
@@ -16,6 +17,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/about",
     "/contact",
     "/contact/confirmation",
+    "/privacy-policy",
+    "/terms-and-conditions",
   ];
 
   const attorneyRoutes = attorneys.map((item) => `/attorneys/${item.slug}`);

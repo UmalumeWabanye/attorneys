@@ -1,4 +1,5 @@
 import { articles } from "@/data/articles";
+import { firm } from "@/data/firm";
 import { pageMetadata } from "@/lib/metadata";
 
 import { Section } from "@/components/ui/section";
@@ -7,7 +8,7 @@ import { InsightsList } from "@/sections/shared/insights-list";
 
 export const metadata = pageMetadata(
   "Insights",
-  "Read legal insights, practical guidance, and strategic legal updates from Lex & Partners.",
+  `Read legal insights and updates from ${firm.name}.`,
   "/insights",
 );
 

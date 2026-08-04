@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
+import { firm } from "@/data/firm";
 
-const siteUrl = "https://lex-partners-attorneys.vercel.app";
-const siteName = "Lex & Partners Attorneys";
-const defaultDescription =
-  "Lex & Partners Attorneys is a premium law firm website showcasing trusted legal counsel across corporate, family, litigation, property, and regulatory matters.";
+const siteUrl = firm.siteUrl;
+const siteName = firm.name;
+const defaultDescription = firm.description;
 
 export const defaultMetadata: Metadata = {
   metadataBase: new URL(siteUrl),
@@ -32,10 +32,14 @@ export const defaultMetadata: Metadata = {
     "law firm",
     "legal services",
     "attorneys",
-    "corporate law",
+    "WA Opperman Attorneys",
+    "South African attorneys",
+    "civil litigation",
     "litigation",
-    "family law",
-    "property law",
+    "commercial law",
+    "conveyancing",
+    "criminal law",
+    "labour law",
   ],
 };
 

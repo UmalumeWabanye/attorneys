@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Geist, Geist_Mono, Playfair_Display } from "next/font/google";
 
 import { SiteShell } from "@/components/layout/site-shell";
+import { firm } from "@/data/firm";
 import { defaultMetadata } from "@/lib/metadata";
 
 import "./globals.css";
@@ -32,13 +33,41 @@ export default function RootLayout({
   const legalJsonLd = {
     "@context": "https://schema.org",
     "@type": "LegalService",
-    name: "Lex & Partners Attorneys",
-    url: "https://lex-partners-attorneys.vercel.app",
-    description:
-      "Premium legal services for corporate, family, litigation, property, and regulatory matters.",
+    name: firm.name,
+    url: firm.siteUrl,
+    description: firm.description,
     areaServed: "South Africa",
-    email: "hello@lexpartners.com",
-    telephone: "+27 11 555 1200",
+    email: firm.primaryEmail,
+    telephone: firm.officeHoursPhone,
+    foundingDate: String(firm.foundedYear),
+    founder: {
+      "@type": "Person",
+      name: firm.founder,
+    },
+    address: [
+      {
+        "@type": "PostalAddress",
+        streetAddress: "412 Ontdekkers Road, Florida Park",
+        addressLocality: "Roodepoort",
+        addressRegion: "Gauteng",
+        addressCountry: "ZA",
+      },
+      {
+        "@type": "PostalAddress",
+        streetAddress: "2nd Floor, 1 New Street, Esterville",
+        addressLocality: "Paarl",
+        addressRegion: "Western Cape",
+        addressCountry: "ZA",
+      },
+      {
+        "@type": "PostalAddress",
+        streetAddress: "Spaces Building, 50 Long Street",
+        addressLocality: "Cape Town",
+        addressRegion: "Western Cape",
+        addressCountry: "ZA",
+      },
+    ],
+    sameAs: [firm.social.facebook, firm.social.linkedin],
   };
 
   return (

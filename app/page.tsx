@@ -3,6 +3,7 @@ import Link from "next/link";
 import { attorneys } from "@/data/attorneys";
 import { articles } from "@/data/articles";
 import { caseStudies } from "@/data/cases";
+import { firm } from "@/data/firm";
 import { practiceAreas } from "@/data/practice-areas";
 import { pageMetadata } from "@/lib/metadata";
 
@@ -22,8 +23,8 @@ import { StatisticsGrid } from "@/sections/shared/statistics-grid";
 import { TestimonialCarousel } from "@/sections/shared/testimonial-carousel";
 
 export const metadata = pageMetadata(
-  "Premium Law Firm",
-  "Lex & Partners Attorneys offers premium legal services with editorial-grade UX and trusted legal expertise.",
+  "Home",
+  `${firm.name} is a general-practice law firm delivering professional legal services across core legal disciplines.`,
   "/",
 );
 
@@ -35,8 +36,8 @@ export default function HomePage() {
       <Section className="space-y-6 py-16">
         <SectionHeading
           eyebrow="Practice Areas"
-          title="Comprehensive legal services across private and commercial law"
-          description="From corporate structuring to dispute resolution, our teams deliver strategic representation tailored to your legal goals."
+          title="Comprehensive legal services across key legal disciplines"
+          description="From civil disputes to commercial matters and conveyancing, our team provides practical legal guidance tailored to your needs."
         />
         <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
           {practiceAreas.slice(0, 6).map((area, index) => (
@@ -50,7 +51,7 @@ export default function HomePage() {
       <Section className="space-y-6 py-16">
         <SectionHeading
           eyebrow="Firm Statistics"
-          title="Measured excellence with a proven record"
+          title="Firm profile at a glance"
         />
         <StatisticsGrid />
       </Section>
@@ -58,7 +59,7 @@ export default function HomePage() {
       <Section className="space-y-6 py-16">
         <SectionHeading
           eyebrow="Attorney Spotlight"
-          title="Experienced legal professionals, one cohesive standard"
+          title="Meet the legal professionals behind our client service"
         />
         <div className="grid gap-4 lg:grid-cols-3">
           {attorneys.slice(0, 3).map((attorney, index) => (
@@ -72,7 +73,7 @@ export default function HomePage() {
       <Section className="space-y-6 py-16">
         <SectionHeading
           eyebrow="Case Results"
-          title="Recent success stories and strategic legal outcomes"
+          title="Representative legal matters"
         />
         <div className="grid gap-4 lg:grid-cols-3">
           {caseStudies.slice(0, 6).map((item) => (
@@ -82,7 +83,7 @@ export default function HomePage() {
       </Section>
 
       <Section className="space-y-6 py-16">
-        <SectionHeading eyebrow="Client Testimonials" title="Why clients trust Lex & Partners" />
+        <SectionHeading eyebrow="Client Testimonials" title="Verified feedback and references" />
         <TestimonialCarousel />
       </Section>
 
@@ -97,7 +98,7 @@ export default function HomePage() {
       <Section className="space-y-6 py-16">
         <SectionHeading
           eyebrow="Latest Articles"
-          title="Legal insights for informed decision-making"
+          title="Recent legal updates and insights"
         />
         <div className="grid gap-4 lg:grid-cols-3">
           {articles.slice(0, 3).map((article) => (
@@ -111,10 +112,10 @@ export default function HomePage() {
           <div className="space-y-4">
             <p className="text-xs uppercase tracking-[0.2em] text-(--text-muted)">Consultation CTA</p>
             <h2 className="font-heading text-3xl text-(--text-strong) sm:text-4xl">
-              Start with a strategic consultation.
+              Start with a legal consultation.
             </h2>
             <p className="text-sm leading-relaxed text-(--text-muted)">
-              Share your legal concern and our team will respond with a structured consultation plan.
+              Share your legal concern and our team will respond with guidance on the most suitable next steps.
             </p>
             <Button asChild variant="gold">
               <Link href="/contact">Go to Contact Page</Link>

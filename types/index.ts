@@ -90,8 +90,10 @@ export type OfficeLocation = {
   city: string;
   address: string;
   phone: string;
+  afterHoursPhone?: string;
   email: string;
   hours: string;
+  mapEmbedUrl?: string;
 };
 
 export type FaqItem = {

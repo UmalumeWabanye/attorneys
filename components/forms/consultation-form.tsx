@@ -123,7 +123,7 @@ export function ConsultationForm({ compact = false }: ConsultationFormProps) {
             className="mt-1 h-4 w-4 rounded border-(--border)"
             aria-invalid={!!errors.consent}
           />
-          I consent to Lex & Partners processing my information to schedule a legal consultation.
+          I consent to WA Opperman Attorneys processing my information to schedule a legal consultation.
         </label>
         {errors.consent?.message ? <p className="text-xs text-red-600">{errors.consent.message}</p> : null}
         <Button type="submit" className="w-full md:w-auto" disabled={isSubmitting}>

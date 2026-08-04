@@ -1,6 +1,7 @@
 import Link from "next/link";
 
 import { faqs } from "@/data/faqs";
+import { firm } from "@/data/firm";
 import { legalServices } from "@/data/services";
 import { practiceAreas } from "@/data/practice-areas";
 import { pageMetadata } from "@/lib/metadata";
@@ -13,7 +14,7 @@ import { PracticeCard } from "@/sections/shared/practice-card";
 
 export const metadata = pageMetadata(
   "Practice Areas",
-  "Explore premium legal services offered by Lex & Partners across corporate, private, and regulatory law.",
+  `Explore legal services offered by ${firm.name}.`,
   "/practice-areas",
 );
 
@@ -24,7 +25,7 @@ export default function PracticeAreasPage() {
         <p className="text-xs uppercase tracking-[0.2em] text-(--text-muted)">Practice Areas</p>
         <h1 className="font-heading text-4xl text-(--text-strong) sm:text-5xl">Legal services designed for clarity and outcomes</h1>
         <p className="max-w-3xl text-base leading-relaxed text-(--text-muted)">
-          We provide specialist representation across transactional, contentious, and advisory legal disciplines. Every matter is approached with strategic depth and practical precision.
+          We provide representation across civil, commercial, criminal, labour, conveyancing, contractual, and litigation disciplines.
         </p>
       </Section>
 
