@@ -48,7 +48,7 @@ export function Navbar() {
           </span>
         </Link>
         <nav className="hidden items-center gap-6 lg:flex">
-          {navLinks.map((link) => {
+          {navLinks.filter((link) => link.href !== "/contact").map((link) => {
             const hasMegaMenu = link.href === "/practice-areas";
             const active =
               link.href === "/"

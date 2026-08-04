@@ -27,7 +27,7 @@ export function MobileNavigation() {
       {open ? (
         <div className="absolute left-0 top-18 z-40 w-full border-y border-(--border) bg-(--surface-elevated) px-5 py-5 shadow-md">
           <ul className="space-y-4">
-            {navLinks.map((link) => {
+            {navLinks.filter((link) => link.href !== "/contact").map((link) => {
               const active =
                 link.href === "/"
                   ? pathname === "/"

@@ -9,7 +9,7 @@ const buttonVariants = cva(
   {
     variants: {
       variant: {
-        default: "bg-(--brand-navy) text-white hover:bg-(--brand-charcoal) focus-visible:ring-(--brand-gold)",
+        default: "bg-[#082E71] text-white hover:bg-[#07285f] focus-visible:ring-(--brand-gold)",
         outline:
           "border border-(--border) bg-transparent text-(--text-strong) hover:bg-(--surface) focus-visible:ring-(--brand-gold)",
         ghost: "text-(--text-strong) hover:bg-(--surface) focus-visible:ring-(--brand-gold)",
