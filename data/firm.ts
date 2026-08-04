@@ -9,7 +9,8 @@ export const firm = {
   primaryEmail: "info@waoattorneys.co.za",
   officeHoursPhone: "+27 010 446 9962",
   afterHoursPhone: "+27 072 803 9492",
-  logoUrl: "https://waoppermanattorneys.co.za/wp-content/uploads/2025/02/WAOpperman-Logo-gold.png",
+  logoUrl: "/images/Opperman.png",
+  logoFallbackUrl: "https://waoppermanattorneys.co.za/wp-content/uploads/2025/02/WAOpperman-Logo-gold.png",
   heroImageUrl: "https://waoppermanattorneys.co.za/wp-content/uploads/2025/02/Welcome-home.jpg",
   social: {
     facebook: "https://www.facebook.com/profile.php?id=100063524684161",

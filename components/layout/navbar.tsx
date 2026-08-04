@@ -3,6 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { useState } from "react";
 
 import { firm } from "@/data/firm";
 import { navLinks } from "@/data/navigation";
@@ -16,6 +17,7 @@ import { MobileNavigation } from "./mobile-navigation";
 export function Navbar() {
   const scrolled = useScroll(10);
   const pathname = usePathname();
+  const [logoSrc, setLogoSrc] = useState(firm.logoUrl);
 
   return (
     <header
@@ -28,12 +30,17 @@ export function Navbar() {
         <Link href="/" className="inline-flex items-center gap-3" aria-label={`${firm.name} home`}>
           <div className="relative h-9 w-30">
             <Image
-              src={firm.logoUrl}
+              src={logoSrc}
               alt={`${firm.name} logo`}
               fill
               className="object-contain"
               priority
               sizes="120px"
+              onError={() => {
+                if (logoSrc !== firm.logoFallbackUrl) {
+                  setLogoSrc(firm.logoFallbackUrl);
+                }
+              }}
             />
           </div>
           <span className="hidden font-heading text-sm tracking-wide text-(--text-strong) xl:inline">
