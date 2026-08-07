@@ -43,9 +43,6 @@ export function Navbar() {
               }}
             />
           </div>
-          <span className="hidden font-heading text-sm tracking-wide text-(--text-strong) xl:inline">
-            {firm.name}
-          </span>
         </Link>
         <nav className="hidden items-center gap-6 lg:flex">
           {navLinks.filter((link) => link.href !== "/contact").map((link) => {
