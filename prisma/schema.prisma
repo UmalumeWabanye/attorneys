@@ -1,0 +1,170 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model settings {
+  id          String   @id @default(cuid())
+  key         String   @unique
+  value       Json?
+  description String?
+  created_at  DateTime @default(now())
+  updated_at  DateTime @updatedAt
+}
+
+model attorneys {
+  id             String                    @id @default(cuid())
+  slug           String                    @unique
+  full_name      String
+  title          String?
+  email          String?
+  phone          String?
+  bio            String?
+  image_url      String?
+  office_id      String?
+  is_active      Boolean                   @default(true)
+  display_order  Int                       @default(0)
+  created_at     DateTime                  @default(now())
+  updated_at     DateTime                  @updatedAt
+  practice_links attorney_practice_areas[]
+  office         offices?                  @relation(fields: [office_id], references: [id])
+}
+
+model practice_areas {
+  id             String                    @id @default(cuid())
+  slug           String                    @unique
+  name           String
+  summary        String?
+  content        String?
+  icon           String?
+  is_active      Boolean                   @default(true)
+  display_order  Int                       @default(0)
+  created_at     DateTime                  @default(now())
+  updated_at     DateTime                  @updatedAt
+  attorney_links attorney_practice_areas[]
+}
+
+model attorney_practice_areas {
+  attorney_id      String
+  practice_area_id String
+  created_at       DateTime       @default(now())
+  attorney         attorneys      @relation(fields: [attorney_id], references: [id], onDelete: Cascade)
+  practice_area    practice_areas @relation(fields: [practice_area_id], references: [id], onDelete: Cascade)
+
+  @@id([attorney_id, practice_area_id])
+}
+
+model offices {
+  id            String      @id @default(cuid())
+  slug          String      @unique
+  name          String
+  email         String?
+  phone         String?
+  address_line1 String?
+  address_line2 String?
+  city          String?
+  province      String?
+  postal_code   String?
+  country       String?
+  latitude      Decimal?    @db.Decimal(9, 6)
+  longitude     Decimal?    @db.Decimal(9, 6)
+  is_active     Boolean     @default(true)
+  created_at    DateTime    @default(now())
+  updated_at    DateTime    @updatedAt
+  attorneys     attorneys[]
+}
+
+model enquiries {
+  id             String        @id @default(cuid())
+  full_name      String
+  email          String
+  phone          String?
+  subject        String?
+  message        String
+  practice_area  String?
+  preferred_time String?
+  status         EnquiryStatus @default(NEW)
+  source         String?
+  assigned_to_id String?
+  created_at     DateTime      @default(now())
+  updated_at     DateTime      @updatedAt
+  assigned_to    users?        @relation(fields: [assigned_to_id], references: [id])
+
+  @@index([email])
+  @@index([status])
+  @@index([created_at])
+}
+
+model blog_posts {
+  id              String    @id @default(cuid())
+  slug            String    @unique
+  title           String
+  excerpt         String?
+  content         String?
+  cover_image_url String?
+  published       Boolean   @default(false)
+  published_at    DateTime?
+  author_id       String?
+  created_at      DateTime  @default(now())
+  updated_at      DateTime  @updatedAt
+  author          users?    @relation(fields: [author_id], references: [id])
+}
+
+model testimonials {
+  id            String   @id @default(cuid())
+  client_name   String
+  client_title  String?
+  quote         String
+  rating        Int?
+  is_featured   Boolean  @default(false)
+  display_order Int      @default(0)
+  created_at    DateTime @default(now())
+  updated_at    DateTime @updatedAt
+}
+
+model faqs {
+  id            String   @id @default(cuid())
+  question      String
+  answer        String
+  category      String?
+  is_active     Boolean  @default(true)
+  display_order Int      @default(0)
+  created_at    DateTime @default(now())
+  updated_at    DateTime @updatedAt
+}
+
+model newsletter {
+  id              String    @id @default(cuid())
+  email           String    @unique
+  full_name       String?
+  is_subscribed   Boolean   @default(true)
+  subscribed_at   DateTime  @default(now())
+  unsubscribed_at DateTime?
+  created_at      DateTime  @default(now())
+  updated_at      DateTime  @updatedAt
+
+  @@index([is_subscribed])
+}
+
+model users {
+  id            String       @id @default(cuid())
+  email         String       @unique
+  full_name     String?
+  role          String       @default("staff")
+  is_active     Boolean      @default(true)
+  last_login_at DateTime?
+  created_at    DateTime     @default(now())
+  updated_at    DateTime     @updatedAt
+  blog_posts    blog_posts[]
+  enquiries     enquiries[]
+}
+
+enum EnquiryStatus {
+  NEW
+  IN_PROGRESS
+  RESOLVED
+  CLOSED
+}
